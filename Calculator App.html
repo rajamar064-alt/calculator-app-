@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Modern Calculator - Amar Raj</title>
+    <!-- W3.CSS Framework -->
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e1e38);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        /* Calculator Main Wrapper */
+        .calc-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Stylish Header Label */
+        .project-header {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .project-header span {
+            color: #818cf8;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(129, 140, 248, 0.5);
+        }
+
+        /* Glassmorphic Calculator Container */
+        .calc-container {
+            width: 340px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Combined Screen Display */
+        .screen-container {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            padding: 12px 15px;
+            margin-bottom: 25px;
+            text-align: right;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Top line: Displays what is being added/subtracted */
+        .history-screen {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1.1rem;
+            font-weight: 300;
+            word-wrap: break-word;
+            word-break: break-all;
+            min-height: 24px;
+        }
+
+        /* Bottom line: Displays final total / active typing */
+        .main-screen {
+            color: #ffffff;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-top: 5px;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+
+        /* Buttons styling */
+        .btn {
+            border: none !important;
+            outline: none;
+            height: 60px;
+            width: 60px;
+            border-radius: 50% !important;
+            font-size: 1.3rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+        }
+
+        /* Numbers buttons */
+        .btn-num {
+            background: rgba(255, 255, 255, 0.08) !important;
+            color: #ffffff !important;
+        }
+        .btn-num:hover {
+            background: rgba(255, 255, 255, 0.2) !important;
+            transform: scale(1.05);
+        }
+
+        /* Operators (+, -, *, /) */
+        .btn-op {
+            background: rgba(99, 102, 241, 0.2) !important;
+            color: #818cf8 !important;
+        }
+        .btn-op:hover {
+            background: #6366f1 !important;
+            color: #ffffff !important;
+            transform: scale(1.05);
+        }
+
+        /* Clear and Delete */
+        .btn-clear {
+            background: rgba(239, 68, 68, 0.15) !important;
+            color: #f87171 !important;
+        }
+        .btn-clear:hover {
+            background: #ef4444 !important;
+            color: #ffffff !important;
+        }
+
+        /* Equal button */
+        .btn-equal {
+            background: #10b981 !important;
+            color: #ffffff !important;
+            border-radius: 16px !important;
+            width: 100% !important;
+        }
+        .btn-equal:hover {
+            background: #059669 !important;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calc-wrapper w3-animate-zoom">
+        
+        <!-- Header -->
+        <div class="project-header">
+            Project By: <span>Amar Raj</span>
+        </div>
+
+        <!-- Calculator Container -->
+        <div class="calc-container">
+            
+            <!-- Smart Dual Screen Container -->
+            <div class="screen-container">
+                <div id="history" class="history-screen"></div>
+                <div id="display" class="main-screen">0</div>
+            </div>
+
+            <!-- Buttons Grid -->
+            <div class="w3-row w3-margin-bottom">
+                <div class="w3-col s3"><button class="btn btn-clear" onclick="clearScreen()">C</button></div>
+                <div class="w3-col s3"><button class="btn btn-clear" onclick="deleteLast()">⌫</button></div>
+                <div class="w3-col s3"><button class="btn btn-op" onclick="appendValue('%')">%</button></div>
+                <div class="w3-col s3"><button class="btn btn-op" onclick="appendValue('/')">÷</button></div>
+            </div>
+
+            <div class="w3-row w3-margin-bottom">
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('7')">7</button></div>
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('8')">8</button></div>
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('9')">9</button></div>
+                <div class="w3-col s3"><button class="btn btn-op" onclick="appendValue('*')">×</button></div>
+            </div>
+
+            <div class="w3-row w3-margin-bottom">
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('4')">4</button></div>
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('5')">5</button></div>
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('6')">6</button></div>
+                <div class="w3-col s3"><button class="btn btn-op" onclick="appendValue('-')">-</button></div>
+            </div>
+
+            <div class="w3-row w3-margin-bottom">
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('1')">1</button></div>
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('2')">2</button></div>
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('3')">3</button></div>
+                <div class="w3-col s3"><button class="btn btn-op" onclick="appendValue('+')">+</button></div>
+            </div>
+
+            <div class="w3-row">
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('0')">0</button></div>
+                <div class="w3-col s3"><button class="btn btn-num" onclick="appendValue('.')">.</button></div>
+                <div class="w3-col s6" style="padding-left: 6px; padding-right: 6px;">
+                    <button class="btn btn-equal" onclick="calculateResult()">=</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const display = document.getElementById('display');
+        const history = document.getElementById('history');
+        let isCalculated = false; // Flag to check if '=' was just pressed
+
+        function appendValue(val) {
+            // Agar pehle se result screen par hai aur user naya number dabata hai, toh naye sire se shuru karein
+            if (isCalculated && !['+', '-', '*', '/', '%'].includes(val)) {
+                display.innerText = '';
+                history.innerText = '';
+                isCalculated = false;
+            } else if (isCalculated) {
+                // Agar user result par hi operation lagana chahta hai (e.g. Ans + 5)
+                history.innerText = display.innerText;
+                isCalculated = false;
+            }
+
+            if (display.innerText === '0' && val !== '.') {
+                display.innerText = val;
+            } else {
+                // visual multiply aur divide signs ko change karne ke liye handle karein
+                display.innerText += val;
+            }
+        }
+
+        function clearScreen() {
+            display.innerText = '0';
+            history.innerText = '';
+            isCalculated = false;
+        }
+
+        function deleteLast() {
+            if (isCalculated) return; // Result aane ke baad backspace rokne ke liye
+            
+            if (display.innerText.length > 1) {
+                display.innerText = display.innerText.slice(0, -1);
+            } else {
+                display.innerText = '0';
+            }
+        }
+
+        function calculateResult() {
+            if (display.innerText === '0' || isCalculated) return;
+
+            try {
+                let expression = display.innerText;
+                
+                // Pure equation ko history line (upar) bhej dein
+                history.innerText = expression + ' =';
+                
+                // Calculation execute karein
+                let result = eval(expression);
+                
+                if (result % 1 !== 0) {
+                    result = parseFloat(result.toFixed(4)); // Float points limit karne ke liye
+                }
+                
+                // Final answer ko main badon aksharon me dikhein
+                display.innerText = result;
+                isCalculated = true;
+                
+            } catch (error) {
+                display.innerText = 'Error';
+                history.innerText = '';
+                setTimeout(() => clearScreen(), 1500);
+            }
+        }
+    </script>
+</body>
+</html>
